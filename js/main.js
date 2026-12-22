@@ -36,3 +36,83 @@ function clearError(input) {
     message.classList.remove("field__message--error");
     input.removeAttribute("aria-invalid");
 }
+
+// ========== 3. Reglas de validación ==========
+
+const callsignPattern = /^[A-Za-z0-9_-]+$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateCallsign() {
+    const value = callsignInput.value.trim();
+
+    if (value === "") {
+        return { message: "Enter a callsign", status: "Required" };
+    }
+    if (value.length < 3) {
+        return { message: "Use at least 3 characters", status: "Too short" };
+    }
+    if (value.length > 20) {
+        return { message: "Use 20 characters or fewer", status: "Too long" };
+    }
+    if (!callsignPattern.test(value)) {
+        return { message: "Use only letters, numbers, _ or -", status: "Invalid" };
+    }
+    return null;
+}
+
+function validateEmail() {
+    const value = emailInput.value.trim();
+
+    if (value === "") {
+        return { message: "Enter your email", status: "Required" };
+    }
+    if (!emailPattern.test(value)) {
+        return { message: "Enter a valid email, like you@example.com", status: "Malformed" };
+    }
+    return null;
+}
+
+function validatePassword() {
+    const value = passwordInput.value;
+
+    if (value === "") {
+        return { message: "Enter a password", status: "Required" };
+    }
+    if (value.length < 8) {
+        return { message: "Use at least 8 characters", status: "Too short" };
+    }
+    return null;
+}
+
+function validateConfirm() {
+    const value = confirmInput.value;
+
+    if (value === "") {
+        return { message: "Confirm your password", status: "Required" };
+    }
+    if (value !== passwordInput.value) {
+        return { message: "Passwords don't match", status: "Mismatch" };
+    }
+    return null;
+}
+
+function validateTerms() {
+    if (!termsInput.checked) {
+        return { message: "Accept the terms to continue", status: "Required" };
+    }
+    return null;
+}
+
+// ========== 4. Revisar un campo y mostrar el resultado ==========
+
+function checkField(input, validate) {
+    const error = validate();
+
+    if (error) {
+        showError(input, error.message);
+    } else {
+        clearError(input);
+    }
+
+    return error === null;
+}
