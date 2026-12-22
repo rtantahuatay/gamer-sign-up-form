@@ -261,3 +261,69 @@ function updateOperator() {
     operatorId.textContent = callsignOk ? callsignInput.value.trim() : "Unassigned";
     operatorId.classList.toggle("operator__id--empty", !callsignOk);
 }
+
+// ========== 9. Envío del formulario ==========
+
+const submitButton = document.querySelector(".form__submit");
+const loginText = document.querySelector(".signup__login");
+const success = document.querySelector("#success");
+const successTitle = document.querySelector("#success-title");
+const successName = document.querySelector("#success-name");
+
+const allFields = [...fields, { input: termsInput, validate: validateTerms }];
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const invalidInputs = [];
+
+    allFields.forEach(({ input, validate }) => {
+        input.dataset.checked = "true";
+        if (!checkField(input, validate)) {
+            invalidInputs.push(input);
+        }
+    });
+
+    if (invalidInputs.length > 0) {
+        invalidInputs[0].focus();
+        formStatus.textContent = invalidInputs.length === 1
+            ? "1 field needs attention"
+            : `${invalidInputs.length} fields need attention`;
+        return;
+    }
+
+    formStatus.textContent = "";
+    submitForm();
+});
+
+function submitForm() {
+    toggleButtons.forEach((button) => setPasswordVisible(button, false));
+
+    fields.forEach(({ input }) => {
+        input.readOnly = true;
+    });
+    termsInput.disabled = true;
+    toggleButtons.forEach((button) => {
+        button.disabled = true;
+    });
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Transmitting_";
+
+    setTimeout(showSuccess, 1500);
+}
+
+function showSuccess() {
+    successName.textContent = callsignInput.value.trim();
+
+    form.hidden = true;
+    loginText.hidden = true;
+    success.hidden = false;
+
+    operatorReady.textContent = "Provisioned";
+    document.querySelectorAll(".operator__status").forEach((status) => {
+        status.textContent = "Locked";
+    });
+
+    successTitle.focus();
+}

@@ -708,3 +708,13 @@ body {
 .operator__ready--complete {
     color: var(--lime-500);
 }
+
+/* ========== Botón enviando ========== */
+
+.form__submit:disabled {
+    color: var(--lime-500);
+    background-color: transparent;
+    border: 1px solid var(--lime-500);
+    box-shadow: none;
+    cursor: progress;
+}
