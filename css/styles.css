@@ -694,3 +694,17 @@ body {
 .strength__label {
     color: var(--strength-color);
 }
+
+/* ========== Estados del panel Operator ID ========== */
+
+.operator__status[data-state="ok"] {
+    color: var(--neutral-100);
+}
+
+.operator__status[data-state="error"] {
+    color: var(--red-400);
+}
+
+.operator__ready--complete {
+    color: var(--lime-500);
+}

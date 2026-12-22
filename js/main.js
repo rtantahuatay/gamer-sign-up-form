@@ -115,6 +115,7 @@ function checkField(input, validate) {
     }
 
     input.classList.toggle("field__input--valid", error === null);
+    setStatus(input, error ? error.status : "OK", error ? "error" : "ok");
 
     return error === null;
 }
@@ -152,6 +153,11 @@ passwordInput.addEventListener("input", () => {
 
 termsInput.addEventListener("change", () => {
     clearError(termsInput);
+    setStatus(
+        termsInput,
+        termsInput.checked ? "OK" : "Required",
+        termsInput.checked ? "ok" : ""
+    );
 });
 
 // ========== 6. Mostrar u ocultar la contraseña ==========
@@ -225,3 +231,33 @@ function updateStrength() {
 }
 
 passwordInput.addEventListener("input", updateStrength);
+
+// ========== 8. Panel Operator ID ==========
+
+const operatorId = document.querySelector("#operator-id");
+const operatorReady = document.querySelector("#operator-ready");
+
+const statusIds = {
+    callsign: "status-callsign",
+    email: "status-email",
+    password: "status-password",
+    "confirm-password": "status-confirm",
+    terms: "status-terms",
+};
+
+function setStatus(input, text, state) {
+    const status = document.getElementById(statusIds[input.id]);
+    status.textContent = text;
+    status.dataset.state = state;
+    updateOperator();
+}
+
+function updateOperator() {
+    const okCount = document.querySelectorAll('.operator__status[data-state="ok"]').length;
+    operatorReady.textContent = `${okCount}/${inputs.length} ready`;
+    operatorReady.classList.toggle("operator__ready--complete", okCount === inputs.length);
+
+    const callsignOk = document.getElementById("status-callsign").dataset.state === "ok";
+    operatorId.textContent = callsignOk ? callsignInput.value.trim() : "Unassigned";
+    operatorId.classList.toggle("operator__id--empty", !callsignOk);
+}
