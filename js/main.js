@@ -114,5 +114,42 @@ function checkField(input, validate) {
         clearError(input);
     }
 
+    input.classList.toggle("field__input--valid", error === null);
+
     return error === null;
 }
+
+// ========== 5. Cuándo validar: eventos ==========
+
+const fields = [
+    { input: callsignInput, validate: validateCallsign },
+    { input: emailInput, validate: validateEmail },
+    { input: passwordInput, validate: validatePassword },
+    { input: confirmInput, validate: validateConfirm },
+];
+
+fields.forEach(({ input, validate }) => {
+    input.addEventListener("blur", () => {
+        if (input.value === "") {
+            return;
+        }
+        input.dataset.checked = "true";
+        checkField(input, validate);
+    });
+
+    input.addEventListener("input", () => {
+        if (input.dataset.checked) {
+            checkField(input, validate);
+        }
+    });
+});
+
+passwordInput.addEventListener("input", () => {
+    if (confirmInput.dataset.checked) {
+        checkField(confirmInput, validateConfirm);
+    }
+});
+
+termsInput.addEventListener("change", () => {
+    clearError(termsInput);
+});

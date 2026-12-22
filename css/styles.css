@@ -657,3 +657,17 @@ body {
     height: 1rem;
     background: url("../assets/images/icon-alert.svg") no-repeat center;
 }
+
+/* ========== Estado válido ========== */
+
+.field__input--valid {
+    padding-right: 3rem;
+    background-image: url("../assets/images/icon-tick-20.svg");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+
+.field__control .field__input--valid {
+    padding-right: 5rem;
+    background-position: right 3rem center;
+}
