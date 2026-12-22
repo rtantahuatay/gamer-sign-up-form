@@ -153,3 +153,25 @@ passwordInput.addEventListener("input", () => {
 termsInput.addEventListener("change", () => {
     clearError(termsInput);
 });
+
+// ========== 6. Mostrar u ocultar la contraseña ==========
+
+const toggleButtons = document.querySelectorAll(".field__toggle");
+
+function setPasswordVisible(button, visible) {
+    const input = document.getElementById(button.getAttribute("aria-controls"));
+    const icon = button.querySelector("img");
+
+    input.type = visible ? "text" : "password";
+    button.setAttribute("aria-pressed", String(visible));
+    icon.src = visible
+        ? "./assets/images/icon-eye-off.svg"
+        : "./assets/images/icon-eye.svg";
+}
+
+toggleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const isVisible = button.getAttribute("aria-pressed") === "true";
+        setPasswordVisible(button, !isVisible);
+    });
+});
