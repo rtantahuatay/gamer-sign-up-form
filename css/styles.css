@@ -615,7 +615,7 @@ body {
 
 .success__text {
     margin-top: 1rem;
-    color: var(--neutral-300)
+    color: var(--neutral-300); 
 }
 
 .success__name {
@@ -664,4 +664,25 @@ body {
         min-height: 45rem;
         margin-top: 0;
     }
+}
+
+/* ========== Estados de error ========== */
+
+.field__input[aria-invalid="true"],
+.checkbox__input[aria-invalid="true"] {
+    border-color: var(--red-400);
+}
+
+.field__message--error {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--red-400);
+}
+
+.field__message--error::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background: url("../assets/images/icon-alert.svg") no-repeat center;
 }
