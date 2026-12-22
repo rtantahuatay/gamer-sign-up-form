@@ -175,3 +175,53 @@ toggleButtons.forEach((button) => {
         setPasswordVisible(button, !isVisible);
     });
 });
+
+// ========== 7. Medidor de fuerza ==========
+
+const passwordField = passwordInput.closest(".field");
+const strengthBars = document.querySelectorAll(".strength__bar");
+const strengthLabel = document.querySelector("#password-strength");
+const strengthNames = ["", "Weak", "Fair", "Good", "Strong"];
+
+function getStrength(password) {
+    if (password === "") {
+        return 0;
+    }
+    if (password.length < 8) {
+        return 1;
+    }
+
+    let score = 0;
+
+    if (password.length >= 8) {
+        score++;
+    }
+    if (password.length >= 12) {
+        score++;
+    }
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) {
+        score++;
+    }
+    if (/[0-9]/.test(password)) {
+        score++;
+    }
+    if (/[^A-Za-z0-9]/.test(password)) {
+        score++;
+    }
+
+    return Math.min(score, 4);
+}
+
+function updateStrength() {
+    const score = getStrength(passwordInput.value);
+    const name = strengthNames[score];
+
+    strengthBars.forEach((bar, index) => {
+        bar.classList.toggle("strength__bar--filled", index < score);
+    });
+
+    strengthLabel.textContent = name;
+    passwordField.dataset.strength = name.toLowerCase();
+}
+
+passwordInput.addEventListener("input", updateStrength);

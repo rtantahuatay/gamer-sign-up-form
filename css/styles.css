@@ -671,3 +671,26 @@ body {
     padding-right: 5rem;
     background-position: right 3rem center;
 }
+
+/* ========== Colores del medidor ========== */
+
+[data-strength="weak"] {
+    --strength-color: var(--red-400);
+}
+
+[data-strength="fair"] {
+    --strength-color: var(--amber-400);
+}
+
+[data-strength="good"],
+[data-strength="strong"] {
+    --strength-color: var(--lime-500);
+}
+
+.strength__bar--filled {
+    background-color: var(--strength-color);
+}
+
+.strength__label {
+    color: var(--strength-color);
+}
