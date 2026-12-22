@@ -320,10 +320,12 @@ function showSuccess() {
     loginText.hidden = true;
     success.hidden = false;
 
+    successTitle.focus();
+
     operatorReady.textContent = "Provisioned";
     document.querySelectorAll(".operator__status").forEach((status) => {
         status.textContent = "Locked";
     });
 
-    successTitle.focus();
+    
 }
